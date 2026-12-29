@@ -80,10 +80,10 @@ form{display:flex;gap:8px}
 #heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(12px,1fr));gap:3px}#heat i{aspect-ratio:1;border-radius:3px;background:var(--up)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#2b0a10;border-radius:14px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;z-index:9}
 #toast[hidden]{display:none}#inst[hidden]{display:none}#toast button{background:#2b0a10;color:var(--ink)}
-select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 8px}
+select{flex:none;min-width:136px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 8px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r2{grid-row:auto}}
 @media(max-width:760px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cards>div{padding:12px}.cards .big{font-size:26px}#c1{grid-column:1/-1}#week{grid-template-columns:1fr}.day{min-height:0}}
-@media(max-width:560px){#full{display:none}#date{white-space:nowrap}.top button{font-size:14px}.grid{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}section{padding:16px}.habit{grid-template-columns:repeat(7,minmax(0,1fr)) 36px;row-gap:4px;padding-bottom:8px}.habit>:first-child{grid-column:1/-1}.habit .x{min-width:0;padding:0}#wf{flex-wrap:wrap}#wf input{flex:1 0 100%}}
+@media(max-width:560px){.node{padding:5px}.node span{font-size:13px;padding:1px;letter-spacing:-.02em}#full{display:none}#date{white-space:nowrap}.top button{font-size:14px}.grid{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}section{padding:16px}.habit{grid-template-columns:repeat(7,minmax(0,1fr)) 36px;row-gap:4px;padding-bottom:8px}.habit>:first-child{grid-column:1/-1}.habit .x{min-width:0;padding:0}#wf{flex-wrap:wrap}#wf input{flex:1 0 100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="home"><img id="still" alt=""><canvas id="scene" aria-hidden="true"></canvas><div id="shade"></div><div class="in"><div class="row top"><p id="date"></p><div class="row"><button id="mo"></button><button id="full">Tolıq ekran</button></div></div>
 <div class="hi"><h1><span id="gr"></span><input id="nm" maxlength="20" placeholder="atıńız" aria-label="Atıńız"></h1>
