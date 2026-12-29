@@ -47,14 +47,14 @@ function init(){
  const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  U=n=>gl.getUniformLocation(p,n);U={R:U('R'),m:U('m'),t:U('t'),P:U('P'),M:U('M')};return true}
 const tex=(i,im)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,x]of[['TEXTURE_WRAP_S','CLAMP_TO_EDGE'],['TEXTURE_WRAP_T','CLAMP_TO_EDGE'],['TEXTURE_MIN_FILTER','LINEAR'],['TEXTURE_MAG_FILTER','LINEAR']])gl.texParameteri(gl.TEXTURE_2D,gl[k],gl[x]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)};
-const size=()=>{const r=box.getBoundingClientRect(),d=Math.min(1600,r.width*Math.min(devicePixelRatio||1,2))/r.width*scale;cv.width=Math.max(1,r.width*d|0);cv.height=Math.max(1,r.height*d|0);gl.viewport(0,0,cv.width,cv.height)};
+const size=()=>{const r=box.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(1600,r.width*Math.min(devicePixelRatio||1,2))/r.width*scale;cv.width=Math.max(1,r.width*d|0);cv.height=Math.max(1,r.height*d|0);gl.viewport(0,0,cv.width,cv.height)};
 function frame(now){raf=requestAnimationFrame(frame);const dt=now-last;if(dt<31)return;
  // Weak graphics card: lower the resolution rather than stutter
  if(last&&dt<400){slow=dt>55?slow+1:Math.max(0,slow-1);if(slow>25&&scale>.4){scale*=.75;slow=0;size()}}
  last=now;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.m,sx,sy);gl.uniform1f(U.t,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);cv.style.opacity=1}
 function sync(){const run=on&&seen&&!document.hidden&&U;cancelAnimationFrame(raf);raf=0;last=0;if(run)raf=requestAnimationFrame(frame);
- document.documentElement.classList.toggle('still',!on);btn.textContent=on?"Háreketti toqtatıw":'Háreketti qosıw'}
+ document.documentElement.classList.toggle('still',!on);btn.textContent=on?'Toqtatıw':'Qozǵaw';btn.setAttribute('aria-label',on?'Háreketti toqtatıw':'Háreketti qosıw')}
 btn.onclick=()=>{on=!on;try{localStorage.setItem('plan2027-motion',on?'1':'0')}catch{}sync()};
 box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1});
 document.addEventListener('visibilitychange',sync);
