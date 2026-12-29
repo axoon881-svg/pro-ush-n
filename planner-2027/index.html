@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8">
-<title>2027 maqsadlar paneli</title>
-<meta name="claude:search" content="Peyzajli bosh ekran, bir gapda kun rejasi, mashq hisobi. Interaktiv 2027-yil rejalashtiruvchisi o'zbek tilida: maqsadlar xaritasi, suv va uyqu hisobi, hayot g'ildiragi, odatlar, haftalik reja va kunlik bir satr. Bosh ekranda harakatlanuvchi realistik dasht va o'tov. Foydalanuvchi maqsad qo'shadi, qadamlarni belgilaydi va natijani kuzatadi. To'q bordo rangda. Life planner, habit tracker, goal dashboard.">
+<html lang="kaa"><head><meta charset="utf-8">
+<title>2027 maqsetler paneli</title>
+<meta name="claude:search" content="Qaraqalpaq tilindegi interaktiv 2027-jıl jobalawshısı: maqsetler kartası, bir gápte kún jobası, suw hám uyqı esabı, ádetler, shınıǵıw, háptelik joba, Men haqqımda bólimi. Bas ekranda háreketli realistik dala hám qara úy. Life planner, habit tracker, goal dashboard, Karakalpak.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap">
 <style>
@@ -17,6 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:36px}#chips span{background:var(--ink);color:#2b0a10;border-radius:10px;padding:5px 12px;font-size:15px}
 .cards{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px}.cards>div{background:linear-gradient(160deg,#5a2a34d9,#220e14ee 55%);box-shadow:inset 0 1px #ffe9d833,inset 0 0 0 1px #ffe9d814,0 18px 40px -12px #000c;transition:transform .25s ease-out;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;justify-content:space-between}
 .cards h3{margin:0;font-size:15px}.cards .item>button:first-child{min-height:36px;padding:2px;font-size:15px}.cards .big{font-size:32px}
+#about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}#about>div{background:#180a0e99;border-radius:14px;padding:12px 14px}#about h3{margin:0;font-size:16px}#about textarea{background:none;border-color:transparent;padding:4px 0;field-sizing:content;min-height:84px;resize:vertical;line-height:1.5}#about textarea:focus{background:var(--bg);padding-inline:10px}
 #gym{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}#gym>div{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:10px}
 .st{display:flex;align-items:center;justify-content:space-between}.st b{font-size:20px}.sets{display:flex;gap:8px}.sets button{flex:1}
 main{max-width:1240px;margin:auto;padding:28px 16px 56px}
@@ -84,34 +85,36 @@ select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--li
 @media(max-width:760px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cards>div{padding:12px}.cards .big{font-size:26px}#c1{grid-column:1/-1}#week{grid-template-columns:1fr}.day{min-height:0}}
 @media(max-width:560px){#full{display:none}#date{white-space:nowrap}.top button{font-size:14px}.grid{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}section{padding:16px}.habit{grid-template-columns:repeat(7,minmax(0,1fr)) 36px;row-gap:4px;padding-bottom:8px}.habit>:first-child{grid-column:1/-1}.habit .x{min-width:0;padding:0}#wf{flex-wrap:wrap}#wf input{flex:1 0 100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div id="home"><img id="still" alt=""><canvas id="scene" aria-hidden="true"></canvas><div id="shade"></div><div class="in"><div class="row top"><p id="date"></p><div class="row"><button id="mo"></button><button id="full">To'liq ekran</button></div></div>
-<div class="hi"><h1><span id="gr"></span><input id="nm" maxlength="20" placeholder="ismingiz" aria-label="Ismingiz"></h1>
-<form id="qf"><input id="qi" maxlength="200" autocomplete="off" placeholder="Kuningizni bir gapda yozing" aria-label="Kuningizni bir gapda yozing"><button class="main">Qo'shish</button></form><div id="chips"></div></div>
+</style></head><body><div id="home"><img id="still" alt=""><canvas id="scene" aria-hidden="true"></canvas><div id="shade"></div><div class="in"><div class="row top"><p id="date"></p><div class="row"><button id="mo"></button><button id="full">Tolıq ekran</button></div></div>
+<div class="hi"><h1><span id="gr"></span><input id="nm" maxlength="20" placeholder="atıńız" aria-label="Atıńız"></h1>
+<form id="qf"><input id="qi" maxlength="200" autocomplete="off" placeholder="Kúnińizdi bir gápte jazıń" aria-label="Kúnińizdi bir gápte jazıń"><button class="main">Qosıw</button></form><div id="chips"></div></div>
 <div class="cards"><div id="c1"></div><div id="c2"></div><div id="c3"></div><div id="c4"></div></div></div></div><main>
-<header><div><h2 style="font-size:clamp(32px,5vw,48px)">Mening 2027-yilim</h2><p class="dim" id="sub"></p></div>
-<div class="row" id="sample"><p class="dim">Hozir namuna ma'lumot turibdi.</p><button class="main" id="clear">O'zimnikini boshlash</button></div></header>
+<header><div><h2 style="font-size:clamp(32px,5vw,48px)">Meniń 2027-jılım</h2><p class="dim" id="sub"></p></div>
+<div class="row" id="sample"><p class="dim">Házir úlgi maǵlıwmat tur.</p><button class="main" id="clear">Ózimdikin baslaw</button></div></header>
 <div class="grid">
-<section class="w2 r2"><div class="row"><h2>Maqsadlar xaritasi</h2><p class="dim">Doirani bosing</p></div>
+<section class="w2 r2"><div class="row"><h2>Maqsetler kartası</h2><p class="dim">Dóńgelekti basıń</p></div>
 <div id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div><div id="zoom" hidden></div></div>
-<form id="gf"><input id="gi" maxlength="28" placeholder="Yangi maqsad" aria-label="Yangi maqsad"><button class="main">Qo'shish</button></form></section>
-<section><div class="row"><h2>Suv</h2><p class="dim">maqsad: 8 stakan</p></div>
-<button id="glass" aria-label="Bir stakan suv qo'shish"><svg viewBox="0 0 110 150" aria-hidden="true"><defs><clipPath id="c"><path d="M14 8h82l-9 124q-1 7-8 7H31q-7 0-8-7z"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset=".25" stop-color="#6fb4cf"/><stop offset="1" stop-color="#22607c"/></linearGradient><linearGradient id="gg"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".14" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs>
+<form id="gf"><input id="gi" maxlength="28" placeholder="Jańa maqset" aria-label="Jańa maqset"><button class="main">Qosıw</button></form></section>
+<section><div class="row"><h2>Suw</h2><p class="dim">maqset: 8 stakan</p></div>
+<button id="glass" aria-label="Bir stakan suw qosıw"><svg viewBox="0 0 110 150" aria-hidden="true"><defs><clipPath id="c"><path d="M14 8h82l-9 124q-1 7-8 7H31q-7 0-8-7z"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset=".25" stop-color="#6fb4cf"/><stop offset="1" stop-color="#22607c"/></linearGradient><linearGradient id="gg"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".14" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs>
 <ellipse cx="55" cy="145" rx="42" ry="4" fill="#000" opacity=".5"/><g clip-path="url(#c)"><g id="lvl"><path class="wv b" d="M-80 9q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0v170H-80z" fill="#a9dcec" opacity=".55"/><path class="wv" d="M-80 12q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0v170H-80z" fill="url(#wg)" opacity=".92"/><g fill="#fff"><circle class="bb" cx="40" cy="95" r="1.6" style="animation-delay:-0s"/><circle class="bb" cx="58" cy="110" r="2.2" style="animation-delay:-1.1s"/><circle class="bb" cx="70" cy="90" r="1.3" style="animation-delay:-2s"/><circle class="bb" cx="49" cy="120" r="1.2" style="animation-delay:-2.7s"/></g></g></g>
 <path d="M12 6h86l-10 127q-1 9-9 9H31q-8 0-9-9z" fill="url(#gg)" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><path d="M23 131q32 8 64 0l-1 5q-1 4-6 4H30q-5 0-6-4z" fill="#fff" opacity=".28"/><ellipse cx="55" cy="6.500" rx="43" ry="3.500" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.300"/><path d="M27 24l5 82" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".5"/></svg></button>
-<div class="row"><button id="wm" aria-label="Bir stakan kamaytirish">−</button><p class="big" id="wn" aria-live="polite"></p><button id="wp" aria-label="Bir stakan qo'shish">+</button></div></section>
-<section><h2>Uyqu</h2><p class="big" id="sn"></p><input type="range" id="sl" min="0" max="12" step=".25" aria-label="Uyqu soati"><p class="dim" id="st"></p></section>
-<section class="r2"><h2>Hayot g'ildiragi</h2><svg id="wheel" viewBox="-25 0 350 270" role="img" aria-label="Hayot sohalari bahosi"></svg><div id="wsl"></div></section>
-<section class="w2"><h2>Odatlar</h2><div id="habits"></div>
-<form id="hf"><input id="hi" maxlength="40" placeholder="Yangi odat" aria-label="Yangi odat"><button class="main">Qo'shish</button></form></section>
-<section class="w2"><h2>Kuniga bir satr</h2><textarea id="ln" rows="3" style="flex:1" maxlength="300" placeholder="Bugun nima esda qoldi?" aria-label="Bugungi satr"></textarea><p class="dim" id="lp"></p></section>
-<section class="w3"><div class="row"><h2 id="wt"></h2><div class="row"><button data-a="wk" data-i="-1" aria-label="Oldingi hafta">←</button><button data-a="wk" data-i="0">Bugun</button><button data-a="wk" data-i="1" aria-label="Keyingi hafta">→</button></div></div><div id="week"></div>
-<form id="wf"><input id="ti" maxlength="50" placeholder="Masalan: 10:00 Turk tili darsi" aria-label="Yangi ish"><select id="td" aria-label="Kun"></select><button class="main">Qo'shish</button></form></section>
+<div class="row"><button id="wm" aria-label="Bir stakan azaytıw">−</button><p class="big" id="wn" aria-live="polite"></p><button id="wp" aria-label="Bir stakan qosıw">+</button></div></section>
+<section><h2>Uyqı</h2><p class="big" id="sn"></p><input type="range" id="sl" min="0" max="12" step=".25" aria-label="Uyqı saatı"><p class="dim" id="st"></p></section>
+<section class="w3"><h2>Men haqqımda</h2><div id="about"></div>
+<form id="af"><input id="ai" maxlength="40" placeholder="Jańa bólim, mısalı: Tájiriybe" aria-label="Jańa bólim"><button class="main">Qosıw</button></form></section>
+<section class="r2"><h2>Ómir dóńgelegi</h2><svg id="wheel" viewBox="-25 0 350 270" role="img" aria-label="Ómir tarawlarınıń bahası"></svg><div id="wsl"></div></section>
+<section class="w2"><h2>Ádetler</h2><div id="habits"></div>
+<form id="hf"><input id="hi" maxlength="40" placeholder="Jańa ádet" aria-label="Jańa ádet"><button class="main">Qosıw</button></form></section>
+<section class="w2"><h2>Kúnine bir qatar</h2><textarea id="ln" rows="3" style="flex:1" maxlength="300" placeholder="Búgin ne este qaldı?" aria-label="Búgingi qatar"></textarea><p class="dim" id="lp"></p></section>
+<section class="w3"><div class="row"><h2 id="wt"></h2><div class="row"><button data-a="wk" data-i="-1" aria-label="Aldınǵı hápte">←</button><button data-a="wk" data-i="0">Búgin</button><button data-a="wk" data-i="1" aria-label="Keyingi hápte">→</button></div></div><div id="week"></div>
+<form id="wf"><input id="ti" maxlength="50" placeholder="Mısalı: 10:00 Túrk tili sabaǵı" aria-label="Jańa jumıs"><select id="td" aria-label="Kún"></select><button class="main">Qosıw</button></form></section>
 
-<section class="w3"><div class="row"><h2>Bugungi mashq</h2><p id="gs" class="dim"></p></div><div id="gym"></div><div class="row" id="rest" hidden><p class="big" id="rt"></p><div class="row"><button id="r30">+30 s</button><button id="rs">O'tkazish</button></div></div>
-<form id="ef"><input id="ei" maxlength="40" placeholder="Yangi mashq" aria-label="Yangi mashq"><button class="main">Qo'shish</button></form></section>
-<section class="w3"><div class="row"><h2>2027-yil, 365 kun</h2><p class="dim" id="hn"></p></div><div id="heat"></div><p class="dim">Har bir katak bir kun. Bajarilgan odatlar qancha ko'p bo'lsa, katak shuncha yorqin.</p></section>
-</div><div class="row" style="margin-top:16px;flex-wrap:wrap"><p class="dim" id="save"></p><button id="inst" hidden>Kompyuterga dastur qilib o'rnatish</button></div></main>
-<div id="toast" role="status" hidden><span></span><button id="undo">Qaytarish</button></div>
+<section class="w3"><div class="row"><h2>Búgingi shınıǵıw</h2><p id="gs" class="dim"></p></div><div id="gym"></div><div class="row" id="rest" hidden><p class="big" id="rt"></p><div class="row"><button id="r30">+30 s</button><button id="rs">Ótkerip jiberiw</button></div></div>
+<form id="ef"><input id="ei" maxlength="40" placeholder="Jańa shınıǵıw" aria-label="Jańa shınıǵıw"><button class="main">Qosıw</button></form></section>
+<section class="w3"><div class="row"><h2>2027-jıl, 365 kún</h2><p class="dim" id="hn"></p></div><div id="heat"></div><p class="dim">Hár bir ketek bir kún. Orınlanǵan ádetler qansha kóp bolsa, ketek sonsha jarıq.</p></section>
+</div><div class="row" style="margin-top:16px;flex-wrap:wrap"><p class="dim" id="save"></p><button id="inst" hidden>Kompyuterge dástúr qılıp ornatıw</button></div></main>
+<div id="toast" role="status" hidden><span></span><button id="undo">Qaytarıw</button></div>
 <script src="scene-img.js"></script>
 <script>{
 const $=i=>document.getElementById(i),K='plan2027',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -119,15 +122,15 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const today=()=>iso(new Date()),W=o=>{const n=add(new Date(),(o||0)*7);return[...Array(7)].map((_,i)=>add(n,i-(n.getDay()+6)%7))};
-const DN=['Du','Se','Ch','Pa','Ju','Sh','Ya'],DF=['Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba','Yakshanba'];
-const AR=['Tana','Aql','Pul','Oila','Ish',"Do'stlar",'Ruh'];
+const DN=['Dú','Si','Sá','Pi','Ju','Sh','Ye'],DF=['Dúyshembi','Siyshembi','Sárshembi','Piyshembi','Juma','Shembi','Yekshembi'];
+const AR=['Dene','Aqıl','Pul','Shańaraq','Jumıs','Doslar','Ruwx'];
 const g=(t,s,n)=>({id:uid(),t,steps:s.map((x,i)=>({id:uid(),t:x,d:i<n}))});
-const blank=()=>({u:0,sample:false,days:{},habits:[],wheel:AR.map(()=>5),goals:[],tasks:[],name:'',gym:{k:'',ex:[]}});
-const demo=()=>{const h=['30 daqiqa harakat','10 bet kitob','Turk tili 1 soat',"23:00 da uxlash"].map((t,i)=>({id:'h'+i,t})),s=blank();
- s.sample=true;s.gym={k:today(),ex:[['Shtanga yotib','40',8,1],["O'tirib turish",'50',10,0],['Turnik','0',6,0]].map(([t,kg,n,d])=>({id:uid(),t,kg:+kg,n,s:[!!d,false,false]}))};s.habits=h;s.wheel=[6,7,4,8,6,5,7];
- s.goals=[g('Sport',["Zalga yozilish","Haftada 3 marta mashq","5 km to'xtamay yugurish"],1),g("Jamg'arma",["Oylik byudjet tuzish","Har oy 10% ajratish","3 oylik zaxira"],2),g('Turk tili',["B1 kitobini tugatish","Kuniga 20 so'z","B2 imtihoni"],1),g('Kontent',["12 ta g'oya yozish","Haftada 3 ta reels","1000 obunachi","Birinchi hamkorlik"],1),g('Sayohat',["Pasport muddatini tekshirish","Chipta olish"],0),g('Oila',["Haftada 2 marta qo'ng'iroq","Yozda uyga borish"],1)];
+const blank=()=>({u:0,sample:false,days:{},habits:[],wheel:AR.map(()=>5),goals:[],tasks:[],name:'',about:['Kimmen','Oqıw','Jumıs','Qızıǵıwshılıqlar'].map(t=>({id:uid(),t,v:''})),gym:{k:'',ex:[]}});
+const demo=()=>{const h=['30 minut háreket','10 bet kitap','Túrk tili 1 saat','23:00 de uyqı'].map((t,i)=>({id:'h'+i,t})),s=blank();
+ s.sample=true;s.gym={k:today(),ex:[['Shtanga jatıp','40',8,1],['Otırıp turıw','50',10,0],['Turnik','0',6,0]].map(([t,kg,n,d])=>({id:uid(),t,kg:+kg,n,s:[!!d,false,false]}))};s.habits=h;s.wheel=[6,7,4,8,6,5,7];
+ s.goals=[g('Sport',["Zalǵa jazılıw","Háptesine 3 ret shınıǵıw","5 km toqtamay juwırıw"],1),g("Jıynaq",["Aylıq byudjet dúziw","Hár ayda 10% ajıratıw","3 aylıq zapas"],2),g('Túrk tili',["B1 kitabın pitkeriw","Kúnine 20 sóz","B2 imtixanı"],1),g('Kontent',["12 ideya jazıw","Háptesine 3 reels","1000 jazılıwshı","Birinshi birge islesiw"],1),g('Sayaxat',["Pasport múddetin tekseriw","Bilet alıw"],0),g('Shańaraq',["Háptesine 2 ret qońıraw","Jazda úyge barıw"],1)];
  for(let i=0;i<7;i++){const k=iso(add(new Date(),-i));s.days[k]={w:i?6+i%3:5,s:7+i%3*.5,h:h.filter((_,j)=>(i+j)%4||!j).map(x=>x.id),l:''}}
- const w=W().map(iso);[[0,'09:00 Haftalik reja'],[1,'19:00 Sport zal'],[2,'18:30 Turk tili darsi'],[3,'20:00 Reels montaji'],[4,"21:00 Oilaga qo'ng'iroq"],[5,'11:00 Kitob, 1 soat'],[6,'Dam olish']].forEach(([d,t])=>s.tasks.push({id:uid(),k:w[d],t,d:w[d]<today()}));return s};
+ const w=W().map(iso);[[0,'09:00 Háptelik joba'],[1,'19:00 Sport zal'],[2,'18:30 Túrk tili sabaǵı'],[3,'20:00 Reels montajı'],[4,'21:00 Shańaraqqa qońıraw'],[5,'11:00 Kitap, 1 saat'],[6,'Dem alıw']].forEach(([d,t])=>s.tasks.push({id:uid(),k:w[d],t,d:w[d]<today()}));return s};
 const live=()=>!document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const EZ='cubic-bezier(.2,.8,.2,1)',old={};
 function grow(el,id,v,prop){if(!el)return;const a=old[id]??0;old[id]=v;if(a!==v&&live())el.animate([{[prop]:a+'%'},{[prop]:v+'%'}],{duration:900,easing:EZ})}
@@ -139,24 +142,24 @@ const day=k=>S.days[k]||{w:0,s:0,h:[],l:''};
 const mut=k=>S.days[k]||(S.days[k]={w:0,s:0,h:[],l:''});
 const note=t=>$('save').textContent=t;
 function keep(){S.u=Date.now();had=true;let ok=true;try{localStorage.setItem(K,JSON.stringify(S))}catch{ok=false}
- if(ready){clearTimeout(timer);timer=setTimeout(push,700)}else note(ok?"Shu brauzerda saqlandi.":"Bu ko'rinishda saqlab bo'lmaydi.")}
-async function push(){if(busy)return;busy=true;const u=S.u;let ok=true;try{await ready.set({u,json:JSON.stringify(S)});note('Saqlandi.')}catch{ok=false;note("Hisobga saqlanmadi, faqat shu brauzerda turibdi.")}busy=false;if(ok&&S.u!==u)push()}
+ if(ready){clearTimeout(timer);timer=setTimeout(push,700)}else note(ok?"Usı brauzerde saqlandı.":"Bul kóriniste saqlap bolmaydı.")}
+async function push(){if(busy)return;busy=true;const u=S.u;let ok=true;try{await ready.set({u,json:JSON.stringify(S)});note('Saqlandı.')}catch{ok=false;note("Akkauntqa saqlanbadı, tek usı brauzerde tur.")}busy=false;if(ok&&S.u!==u)push()}
 function toast(t,snap){prev=snap;$('toast').firstElementChild.textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
 const del=(t,f)=>{const s=JSON.stringify(S);f();keep();all();toast(t,s)};
 const pct=x=>x.steps.length?Math.round(x.steps.filter(s=>s.d).length/x.steps.length*100):0;
-const item=(a,x,p='')=>`<div class="item"><button data-a="${a}" data-i="${esc(x.id)}" aria-pressed="${!!x.d}"><span class="tick"></span><span>${esc(x.t)}</span></button><button class="x" data-a="${a}x" data-i="${esc(x.id)}" aria-label="O'chirish: ${esc(x.t)}">×</button></div>`;
+const item=(a,x,p='')=>`<div class="item"><button data-a="${a}" data-i="${esc(x.id)}" aria-pressed="${!!x.d}"><span class="tick"></span><span>${esc(x.t)}</span></button><button class="x" data-a="${a}x" data-i="${esc(x.id)}" aria-label="Óshiriw: ${esc(x.t)}">×</button></div>`;
 function head(){const n=new Date(),a=new Date(2027,0,1),b=new Date(2028,0,1),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),q=(x,y)=>Math.round((x-y)/864e5);
- $('sub').textContent=t<a?`Yangi yilgacha ${q(a,t)} kun`:t<b?`${q(t,a)+1}-kun, yil oxirigacha ${q(b,t)-1} kun`:'2027-yil yakunlandi';$('sample').hidden=!S.sample;$('sample').style.display=S.sample?'':'none'}
+ $('sub').textContent=t<a?`Jańa jılǵa ${q(a,t)} kún qaldı`:t<b?`${q(t,a)+1}-kún, jıl aqırına ${q(b,t)-1} kún qaldı`:'2027-jıl juwmaqlandı';$('sample').hidden=!S.sample;$('sample').style.display=S.sample?'':'none'}
 function map(){const G=S.goals,P=G.map((_,i)=>{const a=i/G.length*2*Math.PI-Math.PI/2;return[50+36*Math.cos(a),50+37*Math.sin(a)]});
  $('map').firstElementChild.innerHTML=P.map(p=>`<line x1="50" y1="50" x2="${p[0]}" y2="${p[1]}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`).join('');
  const all=G.length?Math.round(G.reduce((s,x)=>s+pct(x),0)/G.length):0;
- $('nodes').innerHTML=`<div class="hub"><b>${all}%</b>${G.length?'bajarildi':"maqsad qo'shing"}</div>`+G.map((x,i)=>`<button class="node" data-a="open" data-i="${esc(x.id)}" style="left:${P[i][0]}%;top:${P[i][1]}%;--p:${pct(x)}%"><span>${esc(x.t)}<small>${pct(x)}%</small></span></button>`).join('');G.forEach(x=>grow(document.querySelector(`.node[data-i="${CSS.escape(x.id)}"]`),x.id,pct(x),'--p'))}
+ $('nodes').innerHTML=`<div class="hub"><b>${all}%</b>${G.length?'orınlandı':'maqset qosıń'}</div>`+G.map((x,i)=>`<button class="node" data-a="open" data-i="${esc(x.id)}" style="left:${P[i][0]}%;top:${P[i][1]}%;--p:${pct(x)}%"><span>${esc(x.t)}<small>${pct(x)}%</small></span></button>`).join('');G.forEach(x=>grow(document.querySelector(`.node[data-i="${CSS.escape(x.id)}"]`),x.id,pct(x),'--p'))}
 function zoom(anim){const x=S.goals.find(q=>q.id===open),z=$('zoom');if(!x){open=null;z.hidden=true;return}
- z.innerHTML=`<div class="row"><button data-a="back">Orqaga</button><button class="x" data-a="gx">Maqsadni o'chirish</button></div><h2 style="font-size:34px">${esc(x.t)}</h2><div class="bar"><i style="width:${pct(x)}%"></i></div><p class="dim">${x.steps.filter(s=>s.d).length} / ${x.steps.length} qadam bajarildi</p><div>${x.steps.map(s=>item('step',s)).join('')}</div><form id="sf"><input id="si" maxlength="60" placeholder="Keyingi qadam" aria-label="Keyingi qadam"><button class="main">Qo'shish</button></form>`;
+ z.innerHTML=`<div class="row"><button data-a="back">Artqa</button><button class="x" data-a="gx">Maqsetti óshiriw</button></div><h2 style="font-size:34px">${esc(x.t)}</h2><div class="bar"><i style="width:${pct(x)}%"></i></div><p class="dim">${x.steps.filter(s=>s.d).length} / ${x.steps.length} qádem orınlandı</p><div>${x.steps.map(s=>item('step',s)).join('')}</div><form id="sf"><input id="si" maxlength="60" placeholder="Keyingi qádem" aria-label="Keyingi qádem"><button class="main">Qosıw</button></form>`;
  grow(z.querySelector('.bar i'),'b'+x.id,pct(x),'width');
  if(anim){z.hidden=true;const n=document.querySelector(`.node[data-i="${CSS.escape(open)}"]`);z.style.transformOrigin=n?n.style.left+' '+n.style.top:'50% 50%';void z.offsetWidth;z.hidden=false}}
 function water(){const w=day(today()).w;$('wn').textContent=w+' / 8';$('lvl').style.transform=`translateY(${134-Math.min(w,8)/8*122}px)`}
-function sleep(f){const s=day(today()).s;if(!f)$('sl').value=s;$('sn').textContent=Math.floor(s)+' soat '+(s%1?s%1*60+' daq':'');$('st').textContent=!s?"Kechagi uyquni suring":s<6?"Kam uxladingiz, bugun ertaroq yoting":s<=9?"Yaxshi dam oldingiz":"Odatdagidan ko'p"}
+function sleep(f){const s=day(today()).s;if(!f)$('sl').value=s;$('sn').textContent=Math.floor(s)+' saat '+(s%1?s%1*60+' min':'');$('st').textContent=!s?"Keshegi uyqını jıljıtıp belgileń":s<6?"Az uyıqladıńız, búgin erterek jatıń":s<=9?"Jaqsı dem aldıńız":"Ádettegiden kóp"}
 const pt=(i,v)=>{const a=i/7*2*Math.PI-Math.PI/2;return[150+Math.cos(a)*v*10,135+Math.sin(a)*v*10]};
 function wheel(build){const poly=f=>AR.map((_,i)=>pt(i,f(i)).join()).join(' '),v=S.wheel;
  if(build){$('wheel').innerHTML=[2,4,6,8,10].map(r=>`<polygon points="${poly(()=>r)}" fill="none" stroke="var(--line)"/>`).join('')+AR.map((t,i)=>{const p=pt(i,11.6);return`<text x="${p[0]}" y="${p[1]+4}" fill="var(--ink)" font-size="13" text-anchor="${Math.abs(p[0]-150)<9?'middle':p[0]>150?'start':'end'}">${t}</text>`}).join('')+'<polygon id="wp1" fill="var(--hot)" fill-opacity=".45" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>'+AR.map((_,i)=>`<circle data-w="${i}" r="9" fill="var(--ink)"/>`).join('');
@@ -164,60 +167,62 @@ function wheel(build){const poly=f=>AR.map((_,i)=>pt(i,f(i)).join()).join(' '),v
  $('wp1').setAttribute('points',poly(i=>v[i]));$('wheel').querySelectorAll('circle').forEach((c,i)=>{const p=pt(i,v[i]);c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1])});
  AR.forEach((_,i)=>{$('wr'+i).value=v[i];$('wr'+i).nextElementSibling.textContent=v[i]})}
 function streak(id){let d=new Date(),n=0;if(!day(iso(d)).h.includes(id))d=add(d,-1);while(day(iso(d)).h.includes(id)){n++;d=add(d,-1)}return n}
-function habits(){const w=W().map(iso),t=today();$('habits').innerHTML=S.habits.length?`<div class="habit"><span></span>${DN.map(d=>`<span class="hd">${d}</span>`).join('')}<span></span></div>`+S.habits.map(h=>`<div class="habit"><b>${esc(h.t)}<small>${streak(h.id)} kun ketma-ket</small></b>${w.map((k,i)=>`<button class="d${k===t?' now':''}" data-a="hab" data-i="${esc(h.id)}" data-k="${k}" aria-pressed="${day(k).h.includes(h.id)}" aria-label="${esc(h.t)}, ${DF[i]}"${k>t?' disabled':''}></button>`).join('')}<button class="x" data-a="habx" data-i="${esc(h.id)}" aria-label="O'chirish: ${esc(h.t)}">×</button></div>`).join(''):'<p class="dim">Birinchi odatingizni quyida yozing.</p>'}
-const HI=()=>{const h=new Date().getHours();return h<5?'Xayrli tun,':h<11?'Xayrli tong,':h<18?'Xayrli kun,':'Xayrli kech,'};
-const MN=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
-// "ertaga soat 9 da dars, kechqurun 8 da zal" -> [{k,t}]
-function parse(q){let k=today();return q.split(/[,;\n]|\s+va\s+/i).map(p=>{p=p.trim().replace(/[ʻʼ‘’`]/g,"'");if(!p)return;
- const now=new Date(),low=p.toLowerCase();let hit=low.match(/(^|\s)(bugun|ertaga|indinga)(?=\s|$)/);
- if(hit){k=iso(add(now,{bugun:0,ertaga:1,indinga:2}[hit[2]]));p=p.replace(new RegExp(hit[2],'i'),' ')}
- else{const i=DF.findIndex(d=>new RegExp('(^|\\s)'+d+'( kuni)?(?=\\s|$)','i').test(p));if(i>=0){k=iso(add(now,(i-(now.getDay()+6)%7+7)%7));p=p.replace(new RegExp(DF[i]+'( kuni)?','i'),' ')}}
- const pm=/kechqurun|kechki|tushdan keyin/i.test(p);let tm='';
- const m=p.match(/(?:soat\s*)?\b([01]?\d|2[0-3])[:.]([0-5]\d)\b(?:\s*(?:da|ga)(?=\s|$))?/i)||p.match(/soat\s*([01]?\d|2[0-3])\b()(?:\s*(?:da|ga)(?=\s|$))?/i)||p.match(/\b([01]?\d|2[0-3])()\s*da(?=\s|$)/i);
- if(m){let h=+m[1];if(pm&&h<12)h+=12;tm=String(h).padStart(2,'0')+':'+(m[2]||'00')+' ';p=p.replace(m[0],' ').replace(/kechqurun|kechki|tushdan keyin/i,' ')}
- p=p.replace(/\s+/g,' ').trim();if(!p)return;return{k,t:tm+p[0].toUpperCase()+p.slice(1)}}).filter(Boolean)}
-const dl=k=>{const n=new Date();return k===today()?'Bugun':k===iso(add(n,1))?'Ertaga':DF[(new Date(k+'T00:00').getDay()+6)%7]};
+function habits(){const w=W().map(iso),t=today();$('habits').innerHTML=S.habits.length?`<div class="habit"><span></span>${DN.map(d=>`<span class="hd">${d}</span>`).join('')}<span></span></div>`+S.habits.map(h=>`<div class="habit"><b>${esc(h.t)}<small>${streak(h.id)} kún qatarınan</small></b>${w.map((k,i)=>`<button class="d${k===t?' now':''}" data-a="hab" data-i="${esc(h.id)}" data-k="${k}" aria-pressed="${day(k).h.includes(h.id)}" aria-label="${esc(h.t)}, ${DF[i]}"${k>t?' disabled':''}></button>`).join('')}<button class="x" data-a="habx" data-i="${esc(h.id)}" aria-label="Óshiriw: ${esc(h.t)}">×</button></div>`).join(''):'<p class="dim">Birinshi ádetińizdi tómende jazıń.</p>'}
+const HI=()=>{const h=new Date().getHours();return h<5?'Qayırlı tún,':h<11?'Qayırlı tań,':h<18?'Qayırlı kún,':'Qayırlı kesh,'};
+const MN=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
+// "erteń saat 9 da sabaq, keshte 8 de zal" -> [{k,t}]. Matching ignores diacritics, so "erten" works too.
+const fold=q=>[...q].map(c=>c==='ı'||c==='İ'?'i':(c.normalize('NFD')[0]||c).toLowerCase()).join('');
+function parse(q){let k=today();const cut=[];q=q.normalize('NFC');let at=0;for(const m of fold(q).matchAll(/[,;\n]|\s+ham\s+/g)){cut.push(q.slice(at,m.index));at=m.index+m[0].length}cut.push(q.slice(at));
+ return cut.map(p=>{p=p.trim();if(!p)return;const now=new Date(),take=re=>{const m=fold(p).match(re);if(m)p=p.slice(0,m.index)+' '+p.slice(m.index+m[0].length);return m};
+ let m=take(/(^|\s)(bugin|erten|arqa kuni)(?=\s|$)/);if(m)k=iso(add(now,{bugin:0,erten:1,'arqa kuni':2}[m[2]]));
+ else for(let i=0;i<7;i++)if(take(new RegExp('(^|\\s)'+fold(DF[i])+'( kuni)?(?=\\s|$)'))){k=iso(add(now,(i-(now.getDay()+6)%7+7)%7));break}
+ const PM=/(^|\s)(keshqurin|keshki|keshte|tusten keyin)(?=\s|$)/,pm=PM.test(fold(p)),E='(?:\\s*(?:da|de|ta|te|ga|ge|qa|ke)(?=\\s|$))';let t='';
+ m=take(new RegExp('(?:(?:saat|soat)\\s*)?\\b([01]?\\d|2[0-3])[:.]([0-5]\\d)\\b'+E+'?'))||take(new RegExp('(?:saat|soat)\\s*([01]?\\d|2[0-3])\\b()'+E+'?'))||take(/\b([01]?\d|2[0-3])()\s*(?:da|de|ta|te)(?=\s|$)/);
+ if(m){let h=+m[1];if(pm&&h<12)h+=12;t=String(h).padStart(2,'0')+':'+(m[2]||'00')+' ';take(PM)}
+ p=p.replace(/\s+/g,' ').trim();if(!p)return;return{k,t:t+p[0].toUpperCase()+p.slice(1)}}).filter(Boolean)}
+const dl=k=>{const n=new Date();return k===today()?'Búgin':k===iso(add(n,1))?'Erteń':DF[(new Date(k+'T00:00').getDay()+6)%7]};
 function home(){const n=new Date(),t=today(),T=S.tasks.filter(x=>x.k===t).sort((a,b)=>a.t<b.t?-1:1),H=day(t).h.filter(i=>S.habits.some(h=>h.id===i)).length,E=S.gym.ex,q=E.flatMap(e=>e.s),w=day(t).w;
  $('date').textContent=`${DF[(n.getDay()+6)%7]}, ${n.getDate()}-${MN[n.getMonth()]}`;$('gr').textContent=HI();if(document.activeElement!==$('nm'))$('nm').value=S.name||'';
- $('c1').innerHTML='<h3>Bugun</h3><div>'+(T.length?T.slice(0,3).map(x=>`<div class="item"><button data-a="task" data-i="${esc(x.id)}" aria-pressed="${x.d}"><span class="tick"></span><span>${esc(x.t)}</span></button></div>`).join('')+(T.length>3?`<p class="dim">yana ${T.length-3} ta ish</p>`:''):'<p class="dim">Bugunga ish yozilmagan.</p>')+'</div>';
- $('c2').innerHTML=`<h3>Mashq</h3><p class="big">${q.filter(Boolean).length} / ${q.length}</p><p class="dim">yondashuv</p>`;
- $('c3').innerHTML=`<h3>Suv</h3><p class="big">${w} / 8</p><button data-a="cup" data-i="1">+1</button>`;
- $('c4').innerHTML=`<h3>Odatlar</h3><p class="big">${H} / ${S.habits.length}</p><p class="dim">bugun bajarildi</p>`}
+ $('c1').innerHTML='<h3>Búgin</h3><div>'+(T.length?T.slice(0,3).map(x=>`<div class="item"><button data-a="task" data-i="${esc(x.id)}" aria-pressed="${x.d}"><span class="tick"></span><span>${esc(x.t)}</span></button></div>`).join('')+(T.length>3?`<p class="dim">jáne ${T.length-3} jumıs</p>`:''):'<p class="dim">Búginge jumıs jazılmaǵan.</p>')+'</div>';
+ $('c2').innerHTML=`<h3>Shınıǵıw</h3><p class="big">${q.filter(Boolean).length} / ${q.length}</p><p class="dim">podxod</p>`;
+ $('c3').innerHTML=`<h3>Suw</h3><p class="big">${w} / 8</p><button data-a="cup" data-i="1">+1</button>`;
+ $('c4').innerHTML=`<h3>Ádetler</h3><p class="big">${H} / ${S.habits.length}</p><p class="dim">búgin orınlandı</p>`}
 function gym(){if(S.gym.k!==today()){S.gym.k=today();S.gym.ex.forEach(e=>e.s=e.s.map(()=>false))}
- const E=S.gym.ex,v=E.reduce((a,e)=>a+e.kg*e.n*e.s.filter(Boolean).length,0);$('gs').textContent=E.length?`Jami ko'tarildi: ${v} kg`:'';
- $('gym').innerHTML=E.length?E.map(e=>`<div><div class="row"><b>${esc(e.t)}</b><button class="x" data-a="ex" data-i="${esc(e.id)}" aria-label="O'chirish: ${esc(e.t)}">×</button></div>${[['kg',e.kg,2.5,'kg'],['n',e.n,1,'marta']].map(([f,x,d,u])=>`<div class="st"><button data-a="adj" data-i="${esc(e.id)}" data-k="${f}:-${d}" aria-label="${u} kamaytirish">−</button><span><b>${+x}</b> ${u}</span><button data-a="adj" data-i="${esc(e.id)}" data-k="${f}:${d}" aria-label="${u} oshirish">+</button></div>`).join('')}<div class="sets">${e.s.map((d,i)=>`<button class="d" data-a="set" data-i="${esc(e.id)}" data-k="${i}" aria-pressed="${!!d}" aria-label="${i+1}-yondashuv"${d?' style="color:#2b0a10;font-weight:700"':''}>${i+1}</button>`).join('')}</div></div>`).join(''):'<p class="dim">Birinchi mashqni quyida yozing.</p>'}
-let end=0;function rest(){const n=Math.ceil((end-Date.now())/1000);$('rest').hidden=n<=0;$('rest').style.display=n>0?'':'none';if(n>0)$('rt').textContent='Dam: '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}setInterval(rest,250);
+ const E=S.gym.ex,v=E.reduce((a,e)=>a+e.kg*e.n*e.s.filter(Boolean).length,0);$('gs').textContent=E.length?`Jámi kóterildi: ${v} kg`:'';
+ $('gym').innerHTML=E.length?E.map(e=>`<div><div class="row"><b>${esc(e.t)}</b><button class="x" data-a="ex" data-i="${esc(e.id)}" aria-label="Óshiriw: ${esc(e.t)}">×</button></div>${[['kg',e.kg,2.5,'kg'],['n',e.n,1,'ret']].map(([f,x,d,u])=>`<div class="st"><button data-a="adj" data-i="${esc(e.id)}" data-k="${f}:-${d}" aria-label="${u} azaytıw">−</button><span><b>${+x}</b> ${u}</span><button data-a="adj" data-i="${esc(e.id)}" data-k="${f}:${d}" aria-label="${u} kóbeytiw">+</button></div>`).join('')}<div class="sets">${e.s.map((d,i)=>`<button class="d" data-a="set" data-i="${esc(e.id)}" data-k="${i}" aria-pressed="${!!d}" aria-label="${i+1}-podxod"${d?' style="color:#2b0a10;font-weight:700"':''}>${i+1}</button>`).join('')}</div></div>`).join(''):'<p class="dim">Birinshi shınıǵıwdı tómende jazıń.</p>'}
+let end=0;function rest(){const n=Math.ceil((end-Date.now())/1000);$('rest').hidden=n<=0;$('rest').style.display=n>0?'':'none';if(n>0)$('rt').textContent='Dem alıw: '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}setInterval(rest,250);
 function week(){const w=W(wo),t=today();$('week').innerHTML=w.map((d,i)=>{const k=iso(d);return`<div class="day${k===t?' now':''}"><p class="dim">${DF[i]}, ${d.getDate()}</p>${S.tasks.filter(x=>x.k===k).sort((a,b)=>a.t<b.t?-1:1).map(x=>item('task',x)).join('')}</div>`}).join('');
- $('wt').textContent=wo?`${w[0].getDate()}-${MN[w[0].getMonth()]} haftasi`:'Shu hafta';const o=$('td').value;$('td').innerHTML=w.map((d,i)=>`<option value="${iso(d)}">${DF[i]}</option>`).join('');$('td').value=w.some(d=>iso(d)===o)?o:wo?iso(w[0]):t}
+ $('wt').textContent=wo?`${w[0].getDate()}-${MN[w[0].getMonth()]} háptesi`:'Usı hápte';const o=$('td').value;$('td').innerHTML=w.map((d,i)=>`<option value="${iso(d)}">${DF[i]}</option>`).join('');$('td').value=w.some(d=>iso(d)===o)?o:wo?iso(w[0]):t}
 function line(){if(document.activeElement!==$('ln'))$('ln').value=day(today()).l;const k=Object.keys(S.days).filter(k=>k<today()&&S.days[k].l).sort().pop();$('lp').textContent=k?`${k.split('-').reverse().join('.')}: ${S.days[k].l}`:''}
-function heat(){let n=0,o='';for(let i=0;i<365;i++){const k=iso(new Date(2027,0,1+i)),c=day(k).h.length;if(c)n++;const p=c?30+70*Math.min(1,c/Math.max(1,S.habits.length)):0;o+=`<i title="${k}"${p?` style="background:color-mix(in srgb,var(--hot) ${p}%,var(--up))"`:''}></i>`}$('heat').innerHTML=o;$('hn').textContent=n+' faol kun'}
-function all(){home();gym();rest();head();map();zoom();water();sleep();wheel(!$('wr0'));habits();week();line();heat()}
+function heat(){let n=0,o='';for(let i=0;i<365;i++){const k=iso(new Date(2027,0,1+i)),c=day(k).h.length;if(c)n++;const p=c?30+70*Math.min(1,c/Math.max(1,S.habits.length)):0;o+=`<i title="${k}"${p?` style="background:color-mix(in srgb,var(--hot) ${p}%,var(--up))"`:''}></i>`}$('heat').innerHTML=o;$('hn').textContent=n+' aktiv kún'}
+function about(){S.about||=[];if($('about').contains(document.activeElement))return;$('about').innerHTML=S.about.map(x=>`<div><div class="row"><h3>${esc(x.t)}</h3><button class="x" data-a="ab" data-i="${esc(x.id)}" aria-label="Óshiriw: ${esc(x.t)}">×</button></div><textarea data-ab="${esc(x.id)}" rows="3" maxlength="1500" aria-label="${esc(x.t)}" placeholder="Usı jerge jazıń"></textarea></div>`).join('');$('about').querySelectorAll('textarea').forEach((e,i)=>e.value=S.about[i].v)}
+function all(){about();home();gym();rest();head();map();zoom();water();sleep();wheel(!$('wr0'));habits();week();line();heat()}
 const A={open(i){open=i;zoom(true);$('zoom').querySelector('button').focus()},back(){open=null;zoom()},
  step(i){const s=S.goals.find(q=>q.id===open).steps.find(q=>q.id===i);s.d=!s.d;map();zoom()},
  hab(i,k){const h=mut(k).h,n=h.indexOf(i);n<0?h.push(i):h.splice(n,1);habits();heat();home()},
  task(i){const t=S.tasks.find(q=>q.id===i);t.d=!t.d;week();home()},wk(i){wo=+i?wo+ +i:0;week()},cup(){cup(1)},adj(i,k){const e=S.gym.ex.find(q=>q.id===i),[f,d]=k.split(':');e[f]=Math.max(f==='n'?1:0,Math.min(999,e[f]+ +d));gym()},set(i,k){const e=S.gym.ex.find(q=>q.id===i);e.s[k]=!e.s[k];if(e.s[k])end=Date.now()+90000;gym();rest();home()}};
-const X={ex(i){del("Mashq o'chirildi",()=>S.gym.ex=S.gym.ex.filter(q=>q.id!==i))},stepx(i){const q=S.goals.find(q=>q.id===open);del("Qadam o'chirildi",()=>q.steps=q.steps.filter(s=>s.id!==i))},
- gx(){del("Maqsad o'chirildi",()=>S.goals=S.goals.filter(q=>q.id!==open))},habx(i){del("Odat o'chirildi",()=>S.habits=S.habits.filter(q=>q.id!==i))},taskx(i){del("Ish o'chirildi",()=>S.tasks=S.tasks.filter(q=>q.id!==i))}};
+const X={ab(i){document.activeElement?.blur();del("Bólim óshirildi",()=>S.about=S.about.filter(q=>q.id!==i))},ex(i){del("Shınıǵıw óshirildi",()=>S.gym.ex=S.gym.ex.filter(q=>q.id!==i))},stepx(i){const q=S.goals.find(q=>q.id===open);del("Qádem óshirildi",()=>q.steps=q.steps.filter(s=>s.id!==i))},
+ gx(){del("Maqset óshirildi",()=>S.goals=S.goals.filter(q=>q.id!==open))},habx(i){del("Ádet óshirildi",()=>S.habits=S.habits.filter(q=>q.id!==i))},taskx(i){del("Jumıs óshirildi",()=>S.tasks=S.tasks.filter(q=>q.id!==i))}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,i,k}=b.dataset;if(X[a])return X[a](i);if(['step','hab','task','set'].includes(a)&&b.getAttribute('aria-pressed')==='false'){const q=(b.querySelector('.tick')||b).getBoundingClientRect();spark(q.x+q.width/2,q.y+q.height/2)}A[a](i,k);if(!['open','back','wk'].includes(a)){keep();
  (b.closest('#home,main,body')||document).querySelector(`[data-a="${a}"][data-i="${CSS.escape(i)}"]${k?`[data-k="${k}"]`:''}`)?.focus()}});
 const cup=n=>{const d=mut(today());d.w=Math.max(0,Math.min(20,d.w+n));water();home();keep();if(live())$('glass').firstElementChild.animate([{transform:'none'},{transform:'rotate(-3deg) scale(1.03)'},{transform:'rotate(2deg)'},{transform:'none'}],{duration:520,easing:'ease-out'})};
 $('glass').onclick=$('wp').onclick=()=>cup(1);$('wm').onclick=()=>cup(-1);
 $('sl').oninput=()=>{mut(today()).s=+$('sl').value;sleep(1);keep()};
 $('ln').oninput=()=>{mut(today()).l=$('ln').value;keep()};
-document.addEventListener('input',e=>{const r=e.target.dataset.r;if(r){S.wheel[r]=+e.target.value;wheel();keep()}});
+document.addEventListener('input',e=>{const ab=e.target.dataset.ab;if(ab){S.about.find(q=>q.id===ab).v=e.target.value;keep()}const r=e.target.dataset.r;if(r){S.wheel[r]=+e.target.value;wheel();keep()}});
 let drag=null;$('wheel').onpointerdown=e=>{drag=e.target.dataset.w??null;if(drag!==null)$('wheel').setPointerCapture(e.pointerId)};
 $('wheel').onpointermove=e=>{if(drag===null)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('wheel').getScreenCTM().inverse()),a=drag/7*2*Math.PI-Math.PI/2;S.wheel[drag]=Math.max(1,Math.min(10,Math.round(((p.x-150)*Math.cos(a)+(p.y-135)*Math.sin(a))/10)));wheel()};
 $('wheel').onpointerup=$('wheel').onpointercancel=()=>{if(drag!==null){drag=null;keep()}};
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id,n=e.target.querySelector('input'),t=n.value.trim();if(!t)return n.focus();
- if(f==='gf'){if(S.goals.length>7)return toast("Xaritaga 8 ta maqsad sig'adi",null);S.goals.push({id:uid(),t,steps:[]})}
+ if(f==='gf'){if(S.goals.length>7)return toast("Kartaǵa 8 maqset sıyadı",null);S.goals.push({id:uid(),t,steps:[]})}
  if(f==='sf')S.goals.find(q=>q.id===open).steps.push({id:uid(),t,d:false});if(f==='ef')S.gym.ex.push({id:uid(),t,kg:20,n:10,s:[false,false,false]});
- if(f==='qf'){const L=parse(t);if(!L.length)return;const old=JSON.stringify(S);L.forEach(x=>S.tasks.push({id:uid(),k:x.k,t:x.t,d:false}));$('chips').innerHTML='';n.value='';keep();all();return toast(L.length+" ta ish qo'shildi",old)}
- if(f==='hf')S.habits.push({id:uid(),t});if(f==='wf')S.tasks.push({id:uid(),k:$('td').value,t,d:false});
+ if(f==='qf'){const L=parse(t);if(!L.length)return;const old=JSON.stringify(S);L.forEach(x=>S.tasks.push({id:uid(),k:x.k,t:x.t,d:false}));$('chips').innerHTML='';n.value='';keep();all();return toast(L.length+" jumıs qosıldı",old)}
+ if(f==='af')S.about.push({id:uid(),t,v:''});if(f==='hf')S.habits.push({id:uid(),t});if(f==='wf')S.tasks.push({id:uid(),k:$('td').value,t,d:false});
  n.value='';keep();all();if(f==='sf')$('si').focus()});
 $('qi').oninput=()=>$('chips').innerHTML=parse($('qi').value).map(x=>`<span>${dl(x.k)}: ${esc(x.t)}</span>`).join('');
 $('nm').oninput=()=>{S.name=$('nm').value;keep()};$('r30').onclick=()=>{end+=30000;rest()};$('rs').onclick=()=>{end=0;rest()};
-$('full').onclick=()=>{const f=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();f?.catch?.(()=>note("To'liq ekran uchun F11 ni bosing."))};
-$('clear').onclick=()=>del("Namuna tozalandi",()=>{open=null;S=blank()});
+$('full').onclick=()=>{const f=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();f?.catch?.(()=>note("Tolıq ekran ushın F11 basıń."))};
+$('clear').onclick=()=>del("Úlgi tazalandı",()=>{open=null;S=blank()});
 $('undo').onclick=()=>{if(prev){S=JSON.parse(prev);keep();all()}$('toast').hidden=true};
 let seen=today();setInterval(()=>{if(seen!==today()){seen=today();all()}},30000);
 all();
@@ -234,7 +239,7 @@ document.querySelectorAll('.cards>div').forEach(q=>q.onpointerleave=()=>q.style.
 (async()=>{try{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
  const ref=db.doc('data/users/'+id+'/plan');
  ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const first=!ready;ready=ref;const d=s.exists?s.data():null;
-  if(d&&(d.u>S.u||first&&!had)){try{S=JSON.parse(d.json);had=true;try{localStorage.setItem(K,d.json)}catch{}all();note('Saqlangan reja ochildi.')}catch{}}
-  else if(first&&S.u&&(!d||S.u>d.u))push()},()=>{ready=null;note("Hisobga ulanmadi, shu brauzerda saqlanadi.")})}catch{}})();
+  if(d&&(d.u>S.u||first&&!had)){try{S=JSON.parse(d.json);had=true;try{localStorage.setItem(K,d.json)}catch{}all();note('Saqlanǵan joba ashıldı.')}catch{}}
+  else if(first&&S.u&&(!d||S.u>d.u))push()},()=>{ready=null;note("Akkauntqa jalǵanbadı, usı brauzerde saqlanadı.")})}catch{}})();
 }</script>
 <script src="scene.js"></script></body></html>

@@ -54,7 +54,7 @@ function frame(now){raf=requestAnimationFrame(frame);const dt=now-last;if(dt<31)
  last=now;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.m,sx,sy);gl.uniform1f(U.t,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);cv.style.opacity=1}
 function sync(){const run=on&&seen&&!document.hidden&&U;cancelAnimationFrame(raf);raf=0;last=0;if(run)raf=requestAnimationFrame(frame);
- document.documentElement.classList.toggle('still',!on);btn.textContent=on?"Harakatni to'xtatish":'Harakatni yoqish'}
+ document.documentElement.classList.toggle('still',!on);btn.textContent=on?"Háreketti toqtatıw":'Háreketti qosıw'}
 btn.onclick=()=>{on=!on;try{localStorage.setItem('plan2027-motion',on?'1':'0')}catch{}sync()};
 box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1});
 document.addEventListener('visibilitychange',sync);
